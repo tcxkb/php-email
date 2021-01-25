@@ -13,7 +13,7 @@ composer require dgwht/email
 >邮件发送
 
 ```php
-use dgwht/email/Email;
+use dgwht/Email;
 
 $EMAIL = new Email([
     "host" => "smtp.exmail.qq.com",
