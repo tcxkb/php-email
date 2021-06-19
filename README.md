@@ -1,6 +1,6 @@
 # SMTP邮件发送
 
-#### 安装教程
+>安装
 
 ```bash
 composer require dgwht/email
@@ -8,12 +8,10 @@ composer require dgwht/email
 
 
 
-#### 使用说明
-
 >邮件发送
 
 ```php
-use dgwht/Email;
+use dgwht\Email;
 
 Email::setConfig([
     "host" => "smtp.exmail.qq.com",
