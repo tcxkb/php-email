@@ -4,7 +4,7 @@ namespace dgwht;
 use \dgwht\email\smtp\Smtp;
 
 class Email {
-	private $Config;
+	private static $Config;
 	
 	public static function setConfig($config=[]) {
 		//邮件服务器
