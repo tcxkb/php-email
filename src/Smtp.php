@@ -1,5 +1,5 @@
 <?php
-namespace dgwht\email\smtp;
+namespace dgwht;
 
 /* SMTP Class
  * Example:

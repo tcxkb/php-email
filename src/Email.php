@@ -1,8 +1,6 @@
 <?php
 namespace dgwht;
 
-use \dgwht\email\smtp\Smtp;
-
 class Email {
 	private static $Config;
 	
@@ -25,7 +23,7 @@ class Email {
 		}
 		try {
 		    $smtp = new Smtp( self::$Config['host'], self::$Config['port'], true, self::$Config['user'], self::$Config['pass'] );
-			$smtp->send( $email, self::Config['email'], $title, $text );
+			$smtp->send( $email, self::$Config['email'], $title, $text );
 			$ret = $smtp->log;
 			unset($smtp);
 		} catch ( \Exception $e ) {
