@@ -30,5 +30,4 @@ if($ret === true){
 }else{
     echo "发送失败：[{$ret}]";
 }
-```
 
