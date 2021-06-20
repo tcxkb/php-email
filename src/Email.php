@@ -22,7 +22,7 @@ class Email {
 			return "收件人不能为空";
 		}
 		try {
-		    $smtp = new \dgwht\email\Smtp( self::$Config['host'], self::$Config['port'], true, self::$Config['user'], self::$Config['pass'] );
+		    $smtp = new \dgwht\smtp\Smtp( self::$Config['host'], self::$Config['port'], true, self::$Config['user'], self::$Config['pass'] );
 			$smtp->send( $email, self::$Config['email'], $title, $text );
 			$ret = $smtp->log;
 			unset($smtp);
