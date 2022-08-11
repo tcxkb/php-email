@@ -35,11 +35,15 @@ class Email {
             $mailObj->setReceiver($email); //设置收件人，多个收件人，调用多次
             $mailObj->setMail($title, $text); //设置邮件主题、内容
             
-            $mailObj->sendMail();
-            $ret = $mailObj->error();
+            if($mailObj->sendMail()){
+                $ret = "OK";
+            }else{
+                $ret = $mailObj->error();
+            }
 		} catch ( \Exception $e ) {
 			$ret = $e;
 		}
+		
 		if ($ret == "OK") {
 			return true;
 		} else {
