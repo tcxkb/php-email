@@ -22,18 +22,43 @@ class Email {
 			return "收件人不能为空";
 		}
 		try {
-		    $smtp = new \dgwht\smtp\Smtp( self::$Config['host'], self::$Config['port'], true, self::$Config['user'], self::$Config['pass'] );
-			$smtp->send( $email, self::$Config['email'], $title, $text );
-			$ret = $smtp->log;
-			unset($smtp);
+		    
+            $mailObj = new \dgwht\smtp\Smtp();
+            
+            if(self::$Config['port'] == 25){
+                $mailObj->setServer(self::$Config['host'], self::$Config['user'], self::$Config['pass']); //设置smtp服务器，普通连接方式
+            }else{
+                $mailObj->setServer(self::$Config['host'], self::$Config['user'], self::$Config['pass'], self::$Config['port'], true); //设置smtp服务器，到服务器的SSL连接
+            }
+            
+            $mailObj->setFrom(self::$Config['user']); //设置发件人
+            $mailObj->setReceiver($email); //设置收件人，多个收件人，调用多次
+            $mailObj->setMail($title, $text); //设置邮件主题、内容
+            
+            $mailObj->sendMail();
+            $ret = $mailObj->error();
 		} catch ( \Exception $e ) {
 			$ret = $e;
 		}
-		if ( stripos( $ret, '成功' ) ) {
+		if ($ret == "OK") {
 			return true;
 		} else {
 			return $ret;
 		}
 	}
 	
+// 	public function sendMail(){
+	    
+//         $mailObj = new \dgwht\smtp\Smtp();
+//         // $mail->setServer("smtp@126.com", "XXXXX@126.com", "XXXXX"); //设置smtp服务器，普通连接方式
+//         $mailObj->setServer("smtp.exmail.qq.com", "wht@dgwht.com", "xxxxx", 465, true); //设置smtp服务器，到服务器的SSL连接
+//         $mailObj->setFrom("wht@dgwht.com"); //设置发件人
+//         $mailObj->setReceiver("admin@dgwht.com"); //设置收件人，多个收件人，调用多次
+//         // $mail->setCc("XXXX"); //设置抄送，多个抄送，调用多次
+//         // $mail->setBcc("XXXXX"); //设置秘密抄送，多个秘密抄送，调用多次
+//         // $mail->addAttachment("XXXX"); //添加附件，多个附件，调用多次
+//         $mailObj->setMail("test", "<b>test</b>"); //设置邮件主题、内容
+//         $mailObj->sendMail(); //发送
+//         echo $mailObj->error();
+// 	}
 }

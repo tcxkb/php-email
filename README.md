@@ -13,6 +13,7 @@ composer require dgwht/email
 ```php
 use dgwht\Email;
 
+// 端口非25时自动采用ssl方式
 Email::setConfig([
     "host" => "smtp.exmail.qq.com",
     "port" => "25",
