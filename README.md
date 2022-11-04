@@ -1,6 +1,6 @@
 # SMTP邮件发送
 
->安装
+> 安装
 
 ```bash
 composer require dgwht/email
@@ -8,7 +8,7 @@ composer require dgwht/email
 
 
 
->邮件发送
+> 邮件发送
 
 ```php
 use dgwht\Email;

@@ -504,7 +504,7 @@ class Smtp {
     */
     protected function close() {
         if(isset($this->_socket) && is_object($this->_socket)) {
-            $this->_socket->close();
+            socket_close($this->_socket);
             return true;
         }
         $this->_errorMessage = "No resource can to be close";
